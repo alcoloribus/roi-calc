@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оцените, как интеллектуальная автоматизация ускорит вашу компанию</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-color: #722F37;
+            --accent-hover: #5a252c;
+            --card-bg: #BDEABF;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666;
+            --bg-primary: #fafafa;
+            --bg-secondary: #f5f5f5;
+            --border-color: #e0e0e0;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --green-text: #2d7d32;
+            --button-active-bg: #F2E2E2;
+            --button-border: #F2E2E2;
+            --slider-track: #F2E2E2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.3;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Calculator Layout */
+        .calculator-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            align-items: stretch;
+        }
+
+        @media (max-width: 900px) {
+            .calculator-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Left Column - Inputs */
+        .inputs-section {
+            padding: 40px;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .input-group {
+            margin-bottom: 45px;
+        }
+
+        .input-group:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .input-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .input-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .input-value-display {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .info-icon-wrapper {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1.5px solid var(--accent-color);
+            color: var(--accent-color);
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: help;
+            background: transparent;
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-primary);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 400;
+            white-space: normal;
+            text-align: left;
+            line-height: 1.5;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 8px;
+            z-index: 100;
+            width: 350px;
+            max-width: 350px;
+        }
+
+        .tooltip strong {
+            font-weight: 600;
+        }
+
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: var(--text-primary);
+        }
+
+        .info-icon-wrapper:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            position: relative;
+        }
+
+        .slider {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-color) 0%, var(--accent-color) var(--progress, 50%), var(--slider-track) var(--progress, 50%), var(--slider-track) 100%);
+            border-radius: 2px;
+            outline: none;
+            margin: 0;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(114, 47, 55, 0.3);
+            transition: transform 0.2s ease;
+            margin-top: 0;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(114, 47, 55, 0.3);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .toggle-btn {
+            padding: 12px 24px;
+            border: 2px solid var(--button-border);
+            background: transparent;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .toggle-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .toggle-btn.active {
+            background: var(--button-active-bg);
+            border-color: var(--button-border);
+            color: var(--text-primary);
+        }
+
+        /* Right Column - Results */
+        .results-section {
+            padding: 40px;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .npv-display {
+            margin-bottom: 30px;
+        }
+
+        .npv-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .npv-value-container {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .npv-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--text-primary);
+        }
+
+        .npv-currency {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 500px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .table-container {
+            flex: 1;
+            overflow: auto;
+        }
+
+        .table-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .dynamics-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+        }
+
+        .dynamics-table th {
+            background: var(--bg-secondary);
+            padding: 16px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .dynamics-table td {
+            padding: 20px 12px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .dynamics-table tr:hover td {
+            background: var(--bg-secondary);
+        }
+
+        .dynamics-table .positive {
+            color: var(--green-text);
+            font-weight: 500;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            margin-top: 40px;
+            padding: 30px 40px;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .email-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .email-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px 30px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(114, 47, 55, 0.3);
+        }
+
+        .submit-btn.success {
+            background: #2d7d32;
+        }
+
+        .submit-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .metric-card, .npv-display, .dynamics-table tr {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .value-change {
+            animation: pulse 0.3s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Оцените, как интеллектуальная автоматизация ускорит вашу компанию</h1>
+        </header>
+
+        <div class="calculator-wrapper">
+            <!-- Left Column: Inputs -->
+            <div class="inputs-section">
+                <div>
+                    <h2 class="section-title">Входные параметры</h2>
+
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <label class="input-label">Численность служащих, чел</label>
+                            <span class="input-value-display" id="employeesValue">3 400</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" class="slider" id="employees" min="100" max="10000" value="3400" step="100">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <label class="input-label">Целевой рост производительности, %</label>
+                            <span class="input-value-display" id="productivityValue">9</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" class="slider" id="productivity" min="1" max="30" value="9" step="1">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <label class="input-label">Средняя зарплата, руб/мес</label>
+                            <span class="input-value-display" id="salaryValue">205 000 ₽</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" class="slider" id="salary" min="50000" max="300000" value="205000" step="5000">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Горизонт планирования</label>
+                        <div class="button-group">
+                            <button class="toggle-btn" data-value="3" data-group="horizon">3 года</button>
+                            <button class="toggle-btn active" data-value="5" data-group="horizon">5 лет</button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Уровень поддержки цифровых помощников</label>
+                        <div class="button-group">
+                            <button class="toggle-btn active" data-value="standard" data-group="support">5/8</button>
+                            <button class="toggle-btn" data-value="enterprise" data-group="support">24/7</button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <label class="input-label">
+                                Интенсивность внедрения
+                                <span class="info-icon-wrapper">
+                                    <span class="info-icon">i</span>
+                                    <span class="tooltip"><strong>Плавное внедрение:</strong> постепенное развёртывание в течение 6-12 месяцев.<br><strong>Агрессивное внедрение:</strong><br>максимально быстрое внедрение за 2-3 месяца с полным охватом процессов.</span>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="button-group">
+                            <button class="toggle-btn active" data-value="smooth" data-group="intensity">Плавная</button>
+                            <button class="toggle-btn" data-value="aggressive" data-group="intensity">Агрессивная</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Results -->
+            <div class="results-section">
+                <div class="npv-display">
+                    <div class="npv-label">Общий экономический эффект за 5 года</div>
+                    <div class="npv-value-container">
+                        <span class="npv-value" id="npvValue">3914.8</span>
+                        <span class="npv-currency">млн ₽</span>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value" id="paybackPeriod">2 мес</div>
+                        <div class="metric-label">Срок окупаемости</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="robotCount">123 шт</div>
+                        <div class="metric-label">Количество роботов</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="annualBudget">1053.9 млн ₽</div>
+                        <div class="metric-label">Высвобождаемый бюджет (ежегодно)</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h3 class="table-title">Динамика эффекта по годам</h3>
+                    <table class="dynamics-table">
+                        <thead>
+                            <tr>
+                                <th>Год</th>
+                                <th>Инвестиции</th>
+                                <th>Экономия</th>
+                                <th>Накопительный эффект</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dynamicsTableBody">
+                            <!-- Generated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-section">
+            <form class="contact-form" id="contactForm">
+                <input type="email" class="email-input" id="emailInput" placeholder="Ваш email" required>
+                <button type="submit" class="submit-btn" id="submitBtn">Получить подробный расчёт на почту</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // State
+        const state = {
+            employees: 3400,
+            productivity: 9,
+            salary: 205000,
+            horizon: 5,
+            support: 'standard',
+            intensity: 'smooth'
+        };
+
+        // DOM Elements
+        const elements = {
+            employees: document.getElementById('employees'),
+            employeesValue: document.getElementById('employeesValue'),
+            productivity: document.getElementById('productivity'),
+            productivityValue: document.getElementById('productivityValue'),
+            salary: document.getElementById('salary'),
+            salaryValue: document.getElementById('salaryValue'),
+            npvValue: document.getElementById('npvValue'),
+            paybackPeriod: document.getElementById('paybackPeriod'),
+            robotCount: document.getElementById('robotCount'),
+            annualBudget: document.getElementById('annualBudget'),
+            dynamicsTableBody: document.getElementById('dynamicsTableBody'),
+            submitBtn: document.getElementById('submitBtn'),
+            emailInput: document.getElementById('emailInput'),
+            contactForm: document.getElementById('contactForm')
+        };
+
+        // Toggle buttons
+        document.querySelectorAll('.toggle-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const group = this.dataset.group;
+                document.querySelectorAll(`.toggle-btn[data-group="${group}"]`).forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                state[group] = this.dataset.value;
+                if (group === 'horizon') {
+                    state[group] = parseInt(this.dataset.value);
+                }
+                calculate();
+            });
+        });
+
+        // Update slider progress background
+        function updateSliderProgress(slider) {
+            const min = parseInt(slider.min);
+            const max = parseInt(slider.max);
+            const val = parseInt(slider.value);
+            const percentage = ((val - min) / (max - min)) * 100;
+            slider.style.setProperty('--progress', percentage + '%');
+        }
+
+        // Slider sync with display
+        function syncSlider(slider, display, key, formatFn) {
+            // Initialize progress
+            updateSliderProgress(slider);
+
+            slider.addEventListener('input', function() {
+                state[key] = parseInt(this.value);
+                display.textContent = formatFn ? formatFn(this.value) : this.value;
+                updateSliderProgress(this);
+                calculate();
+            });
+        }
+
+        syncSlider(elements.employees, elements.employeesValue, 'employees', (v) => formatNumber(v));
+        syncSlider(elements.productivity, elements.productivityValue, 'productivity');
+        syncSlider(elements.salary, elements.salaryValue, 'salary', (v) => formatNumber(v) + ' ₽');
+
+        // Format number with spaces
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+
+        // Calculation logic (without aiShare)
+        function calculate() {
+            const { employees, productivity, salary, horizon, support, intensity } = state;
+
+            // Base calculations
+            const annualSalaryFund = employees * salary * 12;
+            const productivityBoost = productivity / 100;
+
+            // Robot count: ~1 robot per 25-30 employees
+            const robotCount = Math.ceil(employees / 27.5);
+
+            // Investment calculation
+            const baseInvestmentPerRobot = 900000; // ~900k per robot
+            const supportMultiplier = support === 'enterprise' ? 1.4 : 1.0;
+            const intensityMultiplier = intensity === 'aggressive' ? 1.2 : 1.0;
+
+            const totalInvestment = robotCount * baseInvestmentPerRobot * supportMultiplier * intensityMultiplier;
+
+            // Annual savings
+            const annualSavings = annualSalaryFund * productivityBoost * 0.85;
+
+            // Generate yearly data for selected horizon
+            const yearlyData = [];
+            let cumulativeEffect = 0;
+            let paybackFound = false;
+            let paybackMonth = 0;
+
+            for (let year = 1; year <= horizon; year++) {
+                let yearInvestment, yearSavings;
+
+                if (year === 1) {
+                    yearInvestment = totalInvestment;
+                    yearSavings = annualSavings * 0.3; // First year partial
+                } else if (year === 2) {
+                    yearInvestment = totalInvestment * 0.08;
+                    yearSavings = annualSavings * 0.7;
+                } else {
+                    yearInvestment = totalInvestment * 0.036;
+                    yearSavings = annualSavings;
+                }
+
+                cumulativeEffect += yearSavings - yearInvestment;
+
+                if (!paybackFound && cumulativeEffect > 0) {
+                    paybackMonth = Math.max(1, Math.ceil((totalInvestment / (yearSavings + (year > 1 ? yearlyData[year-2].savings : 0))) * 12));
+                    paybackFound = true;
+                }
+
+                yearlyData.push({
+                    year,
+                    investment: yearInvestment,
+                    savings: yearSavings,
+                    cumulative: cumulativeEffect
+                });
+            }
+
+            // Update UI
+            updateUI({
+                npv: (cumulativeEffect / 1000000).toFixed(1),
+                paybackMonth: paybackFound ? paybackMonth : Math.ceil(totalInvestment / annualSavings * 12),
+                robotCount,
+                annualBudget: (annualSavings / 1000000).toFixed(1),
+                yearlyData,
+                totalInvestment,
+                horizon
+            });
+        }
+
+        function updateUI(data) {
+            // NPV with animation
+            elements.npvValue.textContent = formatNumber(data.npv);
+            elements.npvValue.classList.add('value-change');
+            setTimeout(() => elements.npvValue.classList.remove('value-change'), 300);
+
+            // Update NPV label based on horizon
+            document.querySelector('.npv-label').textContent = `Общий экономический эффект за ${data.horizon} года`;
+
+            // Metrics
+            elements.paybackPeriod.textContent = `${data.paybackMonth} мес`;
+            elements.robotCount.textContent = `${data.robotCount} шт`;
+            elements.annualBudget.textContent = `${formatNumber(data.annualBudget)} млн ₽`;
+
+            // Table - without "Итого" row, green text for positive values
+            elements.dynamicsTableBody.innerHTML = data.yearlyData.map(row => {
+                const invText = row.investment >= 1000000 
+                    ? `${(row.investment / 1000000).toFixed(1)} млн ₽` 
+                    : `${Math.round(row.investment / 1000)} тыс ₽`;
+
+                return `
+                    <tr>
+                        <td>${row.year}</td>
+                        <td>${invText}</td>
+                        <td class="positive">+${(row.savings / 1000000).toFixed(1)} млн ₽</td>
+                        <td class="positive">+${(row.cumulative / 1000000).toFixed(1)} млн ₽</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Contact form submission with smooth transition
+        elements.contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = elements.emailInput.value;
+            const originalText = elements.submitBtn.textContent;
+
+            elements.submitBtn.style.transition = 'all 0.5s ease';
+            elements.submitBtn.textContent = `Расчёт отправлен на почту ${email}`;
+            elements.submitBtn.classList.add('success');
+            elements.submitBtn.disabled = true;
+
+            setTimeout(() => {
+                elements.submitBtn.textContent = originalText;
+                elements.submitBtn.classList.remove('success');
+                elements.submitBtn.disabled = false;
+                elements.emailInput.value = '';
+            }, 2500);
+        });
+
+        // Initialize slider progress on load
+        document.querySelectorAll('.slider').forEach(slider => {
+            updateSliderProgress(slider);
+        });
+
+        // Initial calculation
+        calculate();
+    </script>
+</body>
+</html>
